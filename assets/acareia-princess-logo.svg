@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 365" role="img" aria-labelledby="title">
+  <title id="title">ACAREIA PRINCESS · Diseñando sueños</title>
+  <g fill="#11100f" font-family="Bodoni 72, Didot, Georgia, 'Times New Roman', serif">
+    <text x="38" y="286" font-size="265" letter-spacing="-18">A</text>
+    <text x="124" y="281" font-size="260" letter-spacing="-17">P</text>
+  </g>
+  <path d="M15 215 C67 177 129 181 177 215 C210 239 231 270 252 262" fill="none" stroke="#11100f" stroke-width="8" />
+  <path d="M251 231 L260 251 L281 243 L266 260 L283 275 L261 268 L253 292 L245 269 L222 276 L239 260 L222 244 L245 251 Z" fill="#11100f" />
+  <path d="M296 61 V301" fill="none" stroke="#11100f" stroke-width="3" />
+  <text x="321" y="163" fill="#11100f" font-family="Bodoni 72, Didot, Georgia, 'Times New Roman', serif" font-size="52" letter-spacing="1">ACAREIA PRINCESS</text>
+  <path d="M321 239 H413 M758 239 H846" fill="none" stroke="#11100f" stroke-width="3" />
+  <text x="435" y="254" fill="#11100f" font-family="Bodoni 72, Didot, Georgia, 'Times New Roman', serif" font-size="31" font-style="italic" letter-spacing="2">Diseñando sueños</text>
+</svg>

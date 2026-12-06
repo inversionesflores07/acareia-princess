@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <meta name="description" content="Resumen de cotización de ACAREIA PRINCESS." />
+    <title>Boleta de cotización · ACAREIA PRINCESS</title>
+    <link rel="stylesheet" href="assets/fonts/fonts.css" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="assets/vendor/html2canvas.min.js" defer></script>
+    <script src="assets/vendor/jspdf.umd.min.js" defer></script>
+    <script src="quote-export.js" defer></script>
+    <script src="cotizacion.js" defer></script>
+  </head>
+  <body class="receipt-page">
+    <main class="receipt-shell">
+      <a class="receipt-back" href="index.html#vestidos">← Volver al catálogo</a>
+      <article class="receipt" id="receipt" aria-labelledby="receipt-title">
+        <header class="receipt__header">
+          <div class="receipt__brand">
+            <img src="assets/acareia-princess-logo.svg" alt="ACAREIA PRINCESS" />
+            <span>Diseñando sueños</span>
+          </div>
+          <button class="button button--dark receipt__print" id="print-receipt" type="button">Imprimir / Guardar PDF</button>
+          <p class="eyebrow"><span class="eyebrow__line"></span> Resumen de atención</p>
+          <h1 id="receipt-title">Boleta de <em>cotización</em></h1>
+          <div class="receipt__meta">
+            <span>N.º <strong id="quote-number">Cargando…</strong></span>
+            <span id="quote-date"></span>
+          </div>
+        </header>
+
+        <section class="receipt__section" aria-labelledby="customer-title">
+          <div class="receipt__section-heading">
+            <h2 id="customer-title">Datos del cliente</h2>
+          </div>
+          <dl class="receipt__customer">
+            <div><dt>Nombre</dt><dd id="customer-first-name">—</dd></div>
+            <div><dt>Apellido</dt><dd id="customer-last-name">—</dd></div>
+            <div><dt>Teléfono / WhatsApp</dt><dd id="customer-phone">—</dd></div>
+            <div class="receipt__customer-address"><dt>Dirección</dt><dd id="customer-address">—</dd></div>
+          </dl>
+        </section>
+
+        <section class="receipt__section" aria-labelledby="measurements-title">
+          <div class="receipt__section-heading"><h2 id="measurements-title">Tallas y medidas del vestido</h2></div>
+          <dl class="receipt__customer receipt__measurements" id="dress-measurements"></dl>
+        </section>
+
+        <section class="receipt__section" aria-labelledby="items-title">
+          <div class="receipt__section-heading">
+            <h2 id="items-title">Detalle de la selección</h2>
+            <span id="item-count"></span>
+          </div>
+          <div class="receipt__items" id="quote-items" aria-live="polite"></div>
+        </section>
+
+        <section class="receipt__section receipt__notes" aria-labelledby="notes-title">
+          <div class="receipt__section-heading"><h2 id="notes-title">¿Qué tienes en mente?</h2></div>
+          <p id="customer-notes">—</p>
+        </section>
+
+        <footer class="receipt__footer">
+          <span>ACAREIA PRINCESS</span>
+          <span>Este resumen no es una factura ni confirma un pedido.</span>
+        </footer>
+      </article>
+      <section class="receipt__downloads" id="receipt-downloads" aria-label="Descargar comprobante" hidden>
+        <div class="receipt__downloads-buttons">
+          <button class="button button--dark" type="button" data-export-format="png" data-export-target="receipt" data-export-name="cotizacion">Descargar imagen PNG</button>
+          <button class="button button--dark" type="button" data-export-format="pdf" data-export-target="receipt" data-export-name="cotizacion">Descargar PDF</button>
+        </div>
+        <p class="receipt__downloads-guide">Para adjuntarlo en WhatsApp, descarga uno de los archivos. En el chat toca el clip o el signo +, elige «Documento» o «Galería», selecciona el archivo y envíalo.</p>
+        <p class="quote-export-status" role="status" aria-live="polite"></p>
+      </section>
+      <p class="receipt-error" id="receipt-error" role="alert" hidden></p>
+    </main>
+  </body>
+</html>

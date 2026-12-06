@@ -1,0 +1,70 @@
+@font-face {
+  font-family: 'Montesori';
+  src: url('./Montesori/Montesori Light.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Montesori';
+  src: url('./Montesori/Montesori Regular.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Montesori';
+  src: url('./Montesori/Montesori Semi Bold.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Montesori';
+  src: url('./Montesori/Montesori Bold.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Montesori';
+  src: url('./Montesori/Montesori Regular Italic.ttf') format('truetype');
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Montesori Alt';
+  src: url('./Montesori/Montesori Alt Light.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Montesori Alt';
+  src: url('./Montesori/Montesori Alt Regular.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Montesori Alt';
+  src: url('./Montesori/Montesori Alt Semi Bold.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Montesori Alt';
+  src: url('./Montesori/Montesori Alt Bold.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Montesori Alt';
+  src: url('./Montesori/Montesori Alt Regular Italic.ttf') format('truetype');
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}

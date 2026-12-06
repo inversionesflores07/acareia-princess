@@ -1,0 +1,11 @@
+.private-quotes/
+node_modules/
+.env
+.env.*
+!.env.example
+*.log
+*.tmp
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini

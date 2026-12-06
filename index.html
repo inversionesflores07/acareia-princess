@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f8f5ef" />
+    <meta name="description" content="Descubre el lookbook de alta costura de ACAREIA PRINCESS. Elige vestidos y materiales y solicita una cotización a tu medida." />
+    <title>ACAREIA PRINCESS — Lookbook de alta costura</title>
+    <link rel="stylesheet" href="assets/fonts/fonts.css" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Ir al contenido</a>
+    <header class="site-header">
+      <a class="brand" href="#inicio" aria-label="ACAREIA PRINCESS, inicio">
+        <img class="brand__logo" src="assets/acareia-princess-logo.svg" alt="ACAREIA PRINCESS · Diseñando sueños" />
+      </a>
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a href="#proceso">El proceso</a>
+        <a href="#vestidos">Vestidos</a>
+        <a href="#tipos-tela">Materiales</a>
+      </nav>
+      <button class="header-quote" id="open-selection" type="button" aria-haspopup="dialog" aria-controls="selection-dialog">
+        <span>Mi selección</span>
+        <span class="selection-count" id="header-count" aria-live="polite">0</span>
+      </button>
+    </header>
+
+    <main id="contenido">
+      <section class="hero" id="inicio" aria-labelledby="hero-title">
+        <img class="hero__background" src="assets/hero-atelier.png" alt="Niñas con vestidos de princesa en un salón clásico" fetchpriority="high" />
+        <div class="hero__shade" aria-hidden="true"></div>
+        <div class="hero__copy">
+          <h1 id="hero-title">Vestidos de<br /><em>princesa.</em></h1>
+          <p class="hero__intro">Vestidos para niñas que sueñan con un día mágico, con colores y detalles para celebrar sus momentos más especiales.</p>
+          <a class="button button--hero" href="#vestidos">Elige tu modelo</a>
+          <div class="hero__note"><span class="hero__note-mark" aria-hidden="true">✳</span><span>Diseñando sueños,<br /><i>detalle a detalle.</i></span></div>
+        </div>
+        <div class="hero__bottom"><span>LOOKBOOK · VESTIDOS Y MATERIALES DE CONFECCIÓN</span><a href="#vestidos">Explorar <span aria-hidden="true">↓</span></a></div>
+      </section>
+
+      <section class="how-to section-wrap" id="proceso" aria-labelledby="how-to-title">
+        <h2 class="how-to__title" id="how-to-title">Cómo diseñar tu Vestido</h2>
+        <div class="how-to__steps">
+          <article class="how-to__step">
+            <span class="how-to__icon" aria-hidden="true">
+              <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6h10l1 7 5 4-4 17H13l-4-17 5-4 1-7Z"/><path d="m15 13 5 5 5-5M13 20h14M20 18v16"/><path d="M15 7h10"/></svg>
+            </span>
+            <h3>Elige tu modelo</h3>
+            <p>Escoge el modelo de vestido que más te guste y el estilo ideal para su ocasión especial.</p>
+          </article>
+          <article class="how-to__step">
+            <span class="how-to__icon" aria-hidden="true">
+              <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h17v17H6z"/><path d="M17 16h17v17H17z"/><path d="M9 12h10M9 16h5M20 20h10M20 24h6M20 28h10"/></svg>
+            </span>
+            <h3>Elige la tela y el color</h3>
+            <p>Combina telas, colores y texturas para crear un vestido único que refleje su estilo.</p>
+          </article>
+          <article class="how-to__step">
+            <span class="how-to__icon" aria-hidden="true">
+              <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m20 4 8 8-8 8-8-8 8-8Z"/><path d="m12 12 8 8 8-8M20 4v16"/><circle cx="11" cy="29" r="5"/><path d="M9 29h4M11 27v4M25 23v12M30 23v12M25 27h5M25 31h5"/></svg>
+            </span>
+            <h3>Añade más materiales</h3>
+            <p>Añade pedrería, cierres, botones, lazos y otros detalles para completar el diseño.</p>
+          </article>
+          <article class="how-to__step">
+            <span class="how-to__icon" aria-hidden="true">
+              <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 25h30v8H5z"/><path d="M9 25v4M13 25v2M17 25v4M21 25v2M25 25v4M29 25v2M33 25v4"/><ellipse cx="25" cy="12" rx="9" ry="5"/><path d="M16 12v5c0 3 18 3 18 0v-5M22 12h6"/></svg>
+            </span>
+            <h3>Comparte tus medidas</h3>
+            <p>Con tus medidas podremos preparar un vestido de princesa pensado para que la niña lo disfrute cómoda y feliz.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="collection section-wrap" id="vestidos" aria-labelledby="dresses-title">
+        <div class="section-heading">
+          <div>
+            <h2 id="dresses-title">Modelo de <em>vestidos</em></h2>
+          </div>
+          <p class="section-heading__aside">Siluetas con intención, detalles trabajados a mano y una forma distinta de sentirte tú.</p>
+        </div>
+        <div class="collection-categories" role="group" aria-label="Categoría de vestidos">
+          <button class="collection-category is-active" type="button" data-dress-category="mujer" aria-pressed="true">Mujer</button>
+          <button class="collection-category" type="button" data-dress-category="ninas" aria-pressed="false">Niñas</button>
+        </div>
+        <div class="dress-grid" id="dress-grid"></div>
+      </section>
+
+      <section class="fabric-section section-wrap" id="tipos-tela" aria-labelledby="fabrics-title">
+        <div class="section-heading section-heading--fabrics">
+          <div>
+            <p class="eyebrow"><span class="eyebrow__line"></span> Elige tus telas y colores</p>
+            <h2 id="fabrics-title">Tipos de <em>tela</em></h2>
+          </div>
+          <p class="section-heading__aside">Selecciona una o varias telas y elige un color para cada una.</p>
+        </div>
+        <div class="fabric-grid" id="fabric-grid"></div>
+        <div class="fabric-color-panels" id="fabric-color-panels" aria-live="polite"></div>
+      </section>
+
+      <section class="lace-section section-wrap" id="encajes" aria-labelledby="lace-title">
+        <div class="section-heading section-heading--lace">
+          <div>
+            <p class="eyebrow"><span class="eyebrow__line"></span> Detalles de confección</p>
+            <h2 id="lace-title">Encajes</h2>
+          </div>
+          <p class="section-heading__aside">Selecciona los encajes que te gustan y dónde quieres colocarlos. Puedes elegir varios.</p>
+        </div>
+        <div class="lace-grid" id="lace-grid"></div>
+        <div class="lace-assignment" id="lace-assignment" hidden>
+          <div class="lace-assignment__heading">
+            <h3>Ubicación del encaje</h3>
+            <p id="lace-guidance">Elige un tipo de encaje y asígnalo a una zona del vestido.</p>
+          </div>
+          <div class="lace-zone-grid" id="lace-zone-grid"></div>
+          <p class="lace-status" id="lace-status" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <section class="pedreria-section section-wrap" id="pedreria" aria-labelledby="pedreria-title">
+        <div class="section-heading section-heading--pedreria">
+          <div>
+            <p class="eyebrow"><span class="eyebrow__line"></span> Adornos y acabados</p>
+            <h2 id="pedreria-title">Pedrería y <em>detalles</em></h2>
+          </div>
+          <p class="section-heading__aside">Selecciona uno o varios adornos y asígnalos a las partes donde quieras colocarlos.</p>
+        </div>
+        <div class="pedreria-grid" id="pedreria-grid"></div>
+        <div class="fabric-color-panels pedreria-color-panels" id="pedreria-color-panels" hidden aria-live="polite"></div>
+        <div class="pedreria-assignment" id="pedreria-assignment" hidden>
+          <div class="pedreria-assignment__heading">
+            <h3>Ubicación de la pedrería</h3>
+            <p id="pedreria-guidance">Elige un tipo de pedrería y luego las zonas donde quieres colocarla.</p>
+          </div>
+          <div class="pedreria-zone-grid" id="pedreria-zone-grid"></div>
+          <p class="pedreria-status" id="pedreria-status" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <section class="bows-section section-wrap" id="monos" aria-labelledby="bows-title">
+        <div class="section-heading section-heading--bows">
+          <div>
+            <p class="eyebrow"><span class="eyebrow__line"></span> Complementos del vestido</p>
+            <h2 id="bows-title">Moños</h2>
+          </div>
+          <p class="section-heading__aside">Elige tu estilo de moño y dónde quieres colocarlo.</p>
+        </div>
+        <div class="bows-grid" id="bows-grid"></div>
+        <div class="bows-assignment" id="bows-assignment" hidden>
+          <div class="bows-assignment__heading">
+            <h3>Ubicación del moño</h3>
+            <p id="bows-guidance">Elige un estilo y asígnalo a una zona del vestido.</p>
+          </div>
+          <div class="bows-zone-grid" id="bows-zone-grid"></div>
+          <p class="bows-status" id="bows-status" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <section class="complements-section section-wrap" id="complementos" aria-labelledby="complements-title">
+        <div class="section-heading section-heading--complements">
+          <div>
+            <p class="eyebrow"><span class="eyebrow__line"></span> Detalles personalizados</p>
+            <h2 id="complements-title">Complementos</h2>
+          </div>
+          <p class="section-heading__aside">Añade aplicaciones y detalles opcionales.</p>
+        </div>
+        <div class="complements-grid" id="complements-grid"></div>
+        <div class="fabric-color-panels complement-color-panels" id="complement-color-panels" hidden aria-live="polite"></div>
+        <div class="complements-assignment" id="complements-assignment" hidden>
+          <div class="complements-assignment__heading">
+            <h3>Otros detalles</h3>
+            <p id="complements-guidance">Elige un complemento y luego las zonas donde quieres colocarlo.</p>
+          </div>
+          <div class="complements-zone-grid" id="complements-zone-grid"></div>
+          <p class="complements-status" id="complements-status" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand brand--footer" href="#inicio"><img class="brand__logo" src="assets/acareia-princess-logo.svg" alt="ACAREIA PRINCESS · Diseñando sueños" /></a>
+      <p>Diseñando sueños, detalle a detalle.</p>
+      <a class="footer-top" href="#inicio">Volver al inicio ↑</a>
+      <span class="footer-copy">© <span id="year"></span> ACAREIA PRINCESS</span>
+    </footer>
+
+    <button class="floating-quote" id="floating-quote" type="button" aria-label="Ver mi selección, 0 artículos seleccionados" aria-haspopup="dialog" aria-controls="selection-dialog" hidden>
+      <span class="floating-quote__icon" aria-hidden="true">✳</span><span>Ver mi selección</span><span class="floating-quote__count" id="floating-count">0</span>
+    </button>
+
+    <dialog class="selection-dialog" id="selection-dialog" aria-labelledby="selection-title">
+      <div class="selection-dialog__header">
+        <div class="quote-selection__title"><h2 id="selection-title">Mi selección</h2><span id="selection-label">0 artículos</span></div>
+        <button class="selection-dialog__close" id="close-selection" type="button" aria-label="Cerrar selección">×</button>
+      </div>
+      <div class="selection-list" id="selection-list" aria-live="polite">
+        <div class="empty-selection"><span aria-hidden="true">✳</span><p>Todavía no has elegido piezas.</p><a href="#vestidos">Explorar vestidos <span aria-hidden="true">↗</span></a></div>
+      </div>
+      <div class="selection-dialog__footer">
+        <div class="selection-footnote"><span aria-hidden="true">✓</span> Puedes cambiar tu selección antes de cotizar.</div>
+        <p class="form-error" id="selection-dialog-error" role="alert" hidden>No pudimos guardar la selección para abrir la cotización. Inténtalo otra vez.</p>
+        <button class="button button--dark selection-dialog__cta" id="fill-quote" type="button" disabled>Llenar cotización <span aria-hidden="true">↗</span></button>
+      </div>
+    </dialog>
+  </body>
+</html>

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="description" content="Completa los datos de tu selección para solicitar una cotización a ACAREIA PRINCESS." />
+    <title>Llenar cotización · ACAREIA PRINCESS</title>
+    <link rel="stylesheet" href="assets/fonts/fonts.css" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="assets/vendor/html2canvas.min.js" defer></script>
+    <script src="assets/vendor/jspdf.umd.min.js" defer></script>
+    <script src="quote-export.js" defer></script>
+    <script src="cotizar.js" defer></script>
+  </head>
+  <body class="quote-page">
+    <a class="skip-link" href="#quote-content">Ir al formulario</a>
+    <header class="quote-page__top">
+      <a href="index.html#vestidos" aria-label="Volver al catálogo">
+        <img src="assets/acareia-princess-logo.svg" alt="ACAREIA PRINCESS · Diseñando sueños" />
+      </a>
+      <a class="quote-page__back" href="index.html#vestidos">← Volver al catálogo</a>
+    </header>
+    <main id="quote-content">
+      <section class="quote section-wrap quote-page__section" aria-labelledby="quote-title">
+        <div class="quote__heading">
+          <p class="eyebrow"><span class="eyebrow__line"></span> El siguiente paso</p>
+          <h1 id="quote-title">Hablemos de <em>tu vestido.</em></h1>
+          <p>Revisa lo que elegiste y completa tus datos para preparar la cotización.</p>
+        </div>
+        <div class="quote-layout">
+          <section class="quote-selection" aria-labelledby="selected-items-title">
+            <div class="quote-selection__title"><h2 id="selected-items-title">Tu selección</h2><span id="selection-label">0 artículos</span></div>
+            <div class="selection-list" id="selection-list" aria-live="polite"></div>
+            <div class="selection-footnote"><span aria-hidden="true">✓</span> Puedes quitar artículos antes de enviar la solicitud.</div>
+            <p class="form-error" id="selection-error" role="alert" hidden></p>
+          </section>
+          <form class="quote-form" id="quote-form">
+            <div class="form-field form-field--wide">
+              <label for="notes">¿Qué tienes en mente? <span>Opcional</span></label>
+              <textarea id="notes" name="notes" rows="3" maxlength="1000" placeholder="Indica tallas o medidas, colores, cantidad o metraje, fecha del evento o entrega y detalles de personalización..."></textarea>
+            </div>
+            <fieldset class="measurement-fields">
+              <legend>Tallas y medidas del vestido</legend>
+              <p class="measurement-fields__intro">Cuéntanos la talla o las medidas que debemos considerar. Las medidas son opcionales.</p>
+              <div class="form-field">
+                <label for="dressSize">Talla</label>
+                <select id="dressSize" name="dressSize">
+                  <option value="">Por definir</option>
+                  <option value="XS">XS</option>
+                  <option value="S">S</option>
+                  <option value="M">M</option>
+                  <option value="L">L</option>
+                  <option value="XL">XL</option>
+                  <option value="A medida">A medida</option>
+                </select>
+              </div>
+              <div class="form-row form-row--measurements">
+                <div class="form-field"><label for="bust">Busto / pecho <span>cm</span></label><input id="bust" name="bust" inputmode="decimal" placeholder="Ej. 86" maxlength="20" /></div>
+                <div class="form-field"><label for="waist">Cintura <span>cm</span></label><input id="waist" name="waist" inputmode="decimal" placeholder="Ej. 68" maxlength="20" /></div>
+                <div class="form-field"><label for="hips">Cadera <span>cm</span></label><input id="hips" name="hips" inputmode="decimal" placeholder="Ej. 94" maxlength="20" /></div>
+                <div class="form-field"><label for="bodiceLength">Largo de talle <span>cm</span></label><input id="bodiceLength" name="bodiceLength" inputmode="decimal" placeholder="Ej. 40" maxlength="20" /></div>
+                <div class="form-field"><label for="skirtLength">Largo de falda <span>cm</span></label><input id="skirtLength" name="skirtLength" inputmode="decimal" placeholder="Ej. 105" maxlength="20" /></div>
+              </div>
+              <div class="form-field">
+                <label for="adjustmentNotes">Notas de ajuste <span>Opcional</span></label>
+                <textarea id="adjustmentNotes" name="adjustmentNotes" rows="2" maxlength="500" placeholder="Indica ajustes o detalles de calce que debamos considerar."></textarea>
+              </div>
+            </fieldset>
+            <div class="form-row form-row--customer">
+              <div class="form-field"><label for="firstName">Nombre <span class="required">*</span></label><input id="firstName" name="firstName" autocomplete="given-name" placeholder="Tu nombre" required maxlength="80" /></div>
+              <div class="form-field"><label for="lastName">Apellido <span class="required">*</span></label><input id="lastName" name="lastName" autocomplete="family-name" placeholder="Tu apellido" required maxlength="80" /></div>
+              <div class="form-field"><label for="phone">Teléfono / WhatsApp <span class="required">*</span></label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="999 999 999" required pattern="\+?[\d\s()\-]{6,20}" /></div>
+            </div>
+            <div class="form-field"><label for="address">Dirección <span class="required">*</span></label><input id="address" name="address" autocomplete="street-address" placeholder="Calle, distrito y ciudad" required maxlength="200" /></div>
+            <p class="form-error" id="form-error" role="alert" hidden></p>
+            <button class="button button--dark button--submit" type="submit">Preparar mi mensaje de WhatsApp <span aria-hidden="true">↗</span></button>
+            <p class="form-caption">La solicitud de cotización se abrirá en WhatsApp lista para enviar.</p>
+          </form>
+        </div>
+        <section class="quote-proof" id="quote-proof" aria-labelledby="proof-title" hidden>
+          <div class="quote-proof__heading">
+            <p class="eyebrow"><span class="eyebrow__line"></span> Comprobante listo</p>
+            <h2 id="proof-title">Tu cotización está <em>preparada.</em></h2>
+            <p>Descarga el comprobante y adjúntalo en WhatsApp antes de enviar tu mensaje.</p>
+          </div>
+          <div class="quote-proof__actions" aria-label="Descargar comprobante">
+            <button class="button button--dark" type="button" data-export-format="png" data-export-target="export-receipt" data-export-name="cotizacion">Descargar imagen PNG</button>
+            <button class="button button--dark" type="button" data-export-format="pdf" data-export-target="export-receipt" data-export-name="cotizacion">Descargar PDF</button>
+            <a class="button button--dark quote-proof__whatsapp" id="proof-whatsapp-link" target="_blank" rel="noopener" hidden>Abrir mensaje de WhatsApp <span aria-hidden="true">↗</span></a>
+            <p class="quote-proof__guide">En WhatsApp, toca el clip o el signo +, elige «Documento» o «Galería», selecciona el archivo descargado y envíalo junto con tu mensaje.</p>
+            <p class="quote-export-status" role="status" aria-live="polite"></p>
+          </div>
+          <article class="receipt quote-proof__document" id="export-receipt" aria-label="Comprobante completo de cotización">
+            <header class="receipt__header">
+              <div class="receipt__brand"><img src="assets/acareia-princess-logo.svg" alt="ACAREIA PRINCESS" /><span>Diseñando sueños</span></div>
+              <p class="eyebrow"><span class="eyebrow__line"></span> Resumen de atención</p>
+              <h2 id="proof-document-title">Boleta de <em>cotización</em></h2>
+              <div class="receipt__meta"><span>N.º <strong id="proof-number">—</strong></span><span id="proof-date">—</span></div>
+            </header>
+            <section class="receipt__section" aria-labelledby="proof-customer-title">
+              <div class="receipt__section-heading"><h3 id="proof-customer-title">Datos del cliente</h3></div>
+              <dl class="receipt__customer">
+                <div><dt>Nombre</dt><dd id="proof-first-name">—</dd></div>
+                <div><dt>Apellido</dt><dd id="proof-last-name">—</dd></div>
+                <div><dt>Teléfono / WhatsApp</dt><dd id="proof-phone">—</dd></div>
+                <div class="receipt__customer-address"><dt>Dirección</dt><dd id="proof-address">—</dd></div>
+              </dl>
+            </section>
+            <section class="receipt__section" aria-labelledby="proof-measurements-title">
+              <div class="receipt__section-heading"><h3 id="proof-measurements-title">Tallas y medidas</h3></div>
+              <dl class="receipt__customer receipt__measurements" id="proof-measurements"></dl>
+            </section>
+            <section class="receipt__section" aria-labelledby="proof-items-title">
+              <div class="receipt__section-heading"><h3 id="proof-items-title">Detalle de la selección</h3><span id="proof-item-count"></span></div>
+              <div class="receipt__items" id="proof-items"></div>
+            </section>
+            <section class="receipt__section receipt__notes" aria-labelledby="proof-notes-title">
+              <div class="receipt__section-heading"><h3 id="proof-notes-title">¿Qué tienes en mente?</h3></div>
+              <p id="proof-notes">—</p>
+            </section>
+            <footer class="receipt__footer"><span>ACAREIA PRINCESS</span><span>Este resumen no es una factura ni confirma un pedido.</span></footer>
+          </article>
+        </section>
+      </section>
+    </main>
+    <footer class="quote-page__footer">© <span id="year"></span> ACAREIA PRINCESS · Diseñando sueños</footer>
+  </body>
+</html>
