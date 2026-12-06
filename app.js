@@ -271,9 +271,13 @@ function getProductSku(group, id, colorId = null) {
 const selection = new Set();
 const fabricSelections = new Map();
 const laceAssignments = new Map();
+const selectedLaceIds = new Set();
 const pedreriaAssignments = new Map();
+const selectedPedreriaIds = new Set();
 const bowAssignments = new Map();
+const selectedBowIds = new Set();
 const complementAssignments = new Map();
+const selectedComplementIds = new Set();
 let activeLaceId = null;
 let noLaceSelected = false;
 let laceStatusText = '';
@@ -367,7 +371,7 @@ function updateLaceInterface() {
     const laceId = button.dataset.laceType;
     const isActive = laceId === activeLaceId;
     const isAssigned = [...laceAssignments.values()].includes(laceId);
-    const selected = isActive || isAssigned;
+    const selected = isActive || selectedLaceIds.has(laceId) || isAssigned;
     button.classList.toggle('is-added', selected);
     button.closest('.lace-card').classList.toggle('is-selected', selected);
     button.setAttribute('aria-pressed', String(selected));
@@ -431,7 +435,7 @@ function updatePedreriaInterface() {
     const typeId = button.dataset.pedreriaType;
     const isActive = typeId === activePedreriaId;
     const isAssigned = [...pedreriaAssignments.values()].some((typeIds) => typeIds.has(typeId));
-    const selected = isActive || isAssigned;
+    const selected = isActive || selectedPedreriaIds.has(typeId) || isAssigned;
     button.classList.toggle('is-added', selected);
     button.closest('.pedreria-card').classList.toggle('is-selected', selected);
     button.setAttribute('aria-pressed', String(selected));
@@ -526,7 +530,7 @@ function updateBowsInterface() {
     const bowId = button.dataset.bowType;
     const isActive = bowId === activeBowId;
     const isAssigned = [...bowAssignments.values()].includes(bowId);
-    const selected = isActive || isAssigned;
+    const selected = isActive || selectedBowIds.has(bowId) || isAssigned;
     button.classList.toggle('is-added', selected);
     button.closest('.bow-card').classList.toggle('is-selected', selected);
     button.setAttribute('aria-pressed', String(selected));
@@ -607,7 +611,7 @@ function updateComplementsInterface() {
     const typeId = button.dataset.complementType;
     const isActive = typeId === activeComplementId;
     const isAssigned = [...complementAssignments.values()].some((typeIds) => typeIds.has(typeId));
-    const selected = isActive || isAssigned;
+    const selected = isActive || selectedComplementIds.has(typeId) || isAssigned;
     button.classList.toggle('is-added', selected);
     button.closest('.complement-card').classList.toggle('is-selected', selected);
     button.setAttribute('aria-pressed', String(selected));
@@ -777,6 +781,18 @@ function getSelectedItems() {
         zone: zone.name
       });
     });
+    selectedLaceIds.forEach((laceId) => {
+      if ([...laceAssignments.values()].includes(laceId)) return;
+      const lace = laceTypes.find((item) => item.id === laceId);
+      items.push({
+        id: `lace-pending:${laceId}`,
+        name: `${lace.name} · Zona por asignar`,
+        kind: 'Encaje',
+        photo: lace.photo,
+        sku: getProductSku('lace', lace.id),
+        zone: 'Por asignar'
+      });
+    });
   }
   if (noPedreriaSelected) {
     items.push({ id: 'gem-none', name: 'Sin pedrería', kind: 'Pedrería' });
@@ -797,6 +813,21 @@ function getSelectedItems() {
         });
       });
     });
+    selectedPedreriaIds.forEach((typeId) => {
+      const isAssigned = [...pedreriaAssignments.values()].some((typeIds) => typeIds.has(typeId));
+      if (isAssigned) return;
+      const type = pedreriaTypes.find((item) => item.id === typeId);
+      const pedreriaColor = getPedreriaColor(typeId);
+      items.push({
+        id: `gem-pending:${typeId}`,
+        name: `${type.name}${pedreriaColor ? ` · ${pedreriaColor.name}` : ''} · Zona por asignar`,
+        kind: 'Pedrería',
+        photo: type.photo,
+        color: pedreriaColor?.hex,
+        sku: getProductSku('pedreria', type.id, pedreriaColor?.id),
+        zone: 'Por asignar'
+      });
+    });
   }
   if (noBowSelected) {
     items.push({ id: 'bow-none', name: 'Sin moño', kind: 'Moño' });
@@ -805,6 +836,18 @@ function getSelectedItems() {
       const bow = bowTypes.find((item) => item.id === bowId);
       const zone = bowZones.find((item) => item.id === zoneId);
       items.push({ id: `bow:${zoneId}`, name: `${bow.name} · ${zone.name}`, kind: 'Moño', photo: bow.photo, sku: getProductSku('bow', bow.id), zone: zone.name });
+    });
+    selectedBowIds.forEach((bowId) => {
+      if ([...bowAssignments.values()].includes(bowId)) return;
+      const bow = bowTypes.find((item) => item.id === bowId);
+      items.push({
+        id: `bow-pending:${bowId}`,
+        name: `${bow.name} · Zona por asignar`,
+        kind: 'Moño',
+        photo: bow.photo,
+        sku: getProductSku('bow', bow.id),
+        zone: 'Por asignar'
+      });
     });
   }
   if (noComplementsSelected) {
@@ -824,6 +867,21 @@ function getSelectedItems() {
           sku: getProductSku('complement', type.id, detailColor?.id),
           zone: zone.name
         });
+      });
+    });
+    selectedComplementIds.forEach((typeId) => {
+      const isAssigned = [...complementAssignments.values()].some((typeIds) => typeIds.has(typeId));
+      if (isAssigned) return;
+      const type = complementTypes.find((item) => item.id === typeId);
+      const detailColor = getComplementColor(typeId);
+      items.push({
+        id: `detail-pending:${typeId}`,
+        name: `${type.name}${detailColor ? ` · ${detailColor.name}` : ''} · Zona por asignar`,
+        kind: 'Complemento',
+        photo: type.photo,
+        color: detailColor?.hex,
+        sku: getProductSku('complement', type.id, detailColor?.id),
+        zone: 'Por asignar'
       });
     });
   }
@@ -979,12 +1037,22 @@ document.addEventListener('click', (event) => {
       } else {
         noLaceSelected = true;
         activeLaceId = 'sin-encaje';
+        selectedLaceIds.clear();
         laceAssignments.clear();
         laceStatusText = 'Elegiste no añadir encaje al vestido.';
       }
     } else {
       noLaceSelected = false;
-      activeLaceId = laceId;
+      if (selectedLaceIds.has(laceId) && activeLaceId === laceId) {
+        selectedLaceIds.delete(laceId);
+        for (const [zoneId, assignedLaceId] of laceAssignments) {
+          if (assignedLaceId === laceId) laceAssignments.delete(zoneId);
+        }
+        activeLaceId = [...selectedLaceIds].slice(-1)[0] || null;
+      } else {
+        selectedLaceIds.add(laceId);
+        activeLaceId = laceId;
+      }
       laceStatusText = 'Elige una o varias zonas. Puedes elegir otros encajes en zonas distintas; cada zona admite uno.';
     }
     updateLaceInterface();
@@ -1035,13 +1103,25 @@ document.addEventListener('click', (event) => {
       } else {
         noPedreriaSelected = true;
         activePedreriaId = 'sin-pedreria';
+        selectedPedreriaIds.clear();
         pedreriaAssignments.clear();
         pedreriaColorSelections.clear();
         pedreriaStatusText = 'Elegiste no añadir pedrería al vestido.';
       }
     } else {
       noPedreriaSelected = false;
-      activePedreriaId = typeId;
+      if (selectedPedreriaIds.has(typeId) && activePedreriaId === typeId) {
+        selectedPedreriaIds.delete(typeId);
+        for (const [zoneId, assignedTypes] of pedreriaAssignments) {
+          assignedTypes.delete(typeId);
+          if (!assignedTypes.size) pedreriaAssignments.delete(zoneId);
+        }
+        pedreriaColorSelections.delete(typeId);
+        activePedreriaId = [...selectedPedreriaIds].slice(-1)[0] || null;
+      } else {
+        selectedPedreriaIds.add(typeId);
+        activePedreriaId = typeId;
+      }
       pedreriaStatusText = 'Elige una o varias zonas. Puedes combinar distintos tipos de pedreria en cada una.';
     }
     updatePedreriaInterface();
@@ -1086,12 +1166,22 @@ document.addEventListener('click', (event) => {
       } else {
         noBowSelected = true;
         activeBowId = 'sin-mono';
+        selectedBowIds.clear();
         bowAssignments.clear();
         bowStatusText = 'Elegiste no añadir moños al vestido.';
       }
     } else {
       noBowSelected = false;
-      activeBowId = bowId;
+      if (selectedBowIds.has(bowId) && activeBowId === bowId) {
+        selectedBowIds.delete(bowId);
+        for (const [zoneId, assignedBowId] of bowAssignments) {
+          if (assignedBowId === bowId) bowAssignments.delete(zoneId);
+        }
+        activeBowId = [...selectedBowIds].slice(-1)[0] || null;
+      } else {
+        selectedBowIds.add(bowId);
+        activeBowId = bowId;
+      }
       bowStatusText = 'Elige una o varias zonas. Puedes seleccionar otros estilos de mono en distintas partes.';
     }
     updateBowsInterface();
@@ -1131,13 +1221,25 @@ document.addEventListener('click', (event) => {
       } else {
         noComplementsSelected = true;
         activeComplementId = 'sin-aplicaciones';
+        selectedComplementIds.clear();
         complementAssignments.clear();
         complementColorSelections.clear();
         complementsStatusText = 'Elegiste no añadir aplicaciones al vestido.';
       }
     } else {
       noComplementsSelected = false;
-      activeComplementId = typeId;
+      if (selectedComplementIds.has(typeId) && activeComplementId === typeId) {
+        selectedComplementIds.delete(typeId);
+        for (const [zoneId, assignedTypes] of complementAssignments) {
+          assignedTypes.delete(typeId);
+          if (!assignedTypes.size) complementAssignments.delete(zoneId);
+        }
+        complementColorSelections.delete(typeId);
+        activeComplementId = [...selectedComplementIds].slice(-1)[0] || null;
+      } else {
+        selectedComplementIds.add(typeId);
+        activeComplementId = typeId;
+      }
       complementsStatusText = 'Elige una o varias zonas. Puedes combinar varios complementos en cada parte.';
     }
     updateComplementsInterface();
@@ -1189,20 +1291,51 @@ document.addEventListener('click', (event) => {
   if (removeButton) {
     const id = removeButton.dataset.remove;
     if (id.startsWith('fabric-')) fabricSelections.delete(id.slice('fabric-'.length));
+    else if (id.startsWith('lace-pending:')) {
+      const laceId = id.slice('lace-pending:'.length);
+      selectedLaceIds.delete(laceId);
+      for (const [zoneId, assignedLaceId] of laceAssignments) {
+        if (assignedLaceId === laceId) laceAssignments.delete(zoneId);
+      }
+      if (activeLaceId === laceId) activeLaceId = [...selectedLaceIds].slice(-1)[0] || null;
+      laceStatusText = '';
+    }
     else if (id.startsWith('lace-')) {
       if (id === 'lace-none') {
         noLaceSelected = false;
         activeLaceId = null;
       } else {
-        laceAssignments.delete(id.slice('lace-'.length));
+        const zoneId = id.slice('lace-'.length);
+        const laceId = laceAssignments.get(zoneId);
+        laceAssignments.delete(zoneId);
+        if (laceId && ![...laceAssignments.values()].includes(laceId)) {
+          selectedLaceIds.delete(laceId);
+          if (activeLaceId === laceId) activeLaceId = [...selectedLaceIds].slice(-1)[0] || null;
+        }
       }
       laceStatusText = '';
+    }
+    else if (id.startsWith('gem-pending:')) {
+      const typeId = id.slice('gem-pending:'.length);
+      selectedPedreriaIds.delete(typeId);
+      for (const [zoneId, assignedTypes] of pedreriaAssignments) {
+        assignedTypes.delete(typeId);
+        if (!assignedTypes.size) pedreriaAssignments.delete(zoneId);
+      }
+      pedreriaColorSelections.delete(typeId);
+      if (activePedreriaId === typeId) activePedreriaId = [...selectedPedreriaIds].slice(-1)[0] || null;
+      pedreriaStatusText = '';
     }
     else if (id.startsWith('gem:')) {
       const [, zoneId, typeId] = id.split(':');
       const assignedTypes = pedreriaAssignments.get(zoneId);
       assignedTypes?.delete(typeId);
       if (assignedTypes && !assignedTypes.size) pedreriaAssignments.delete(zoneId);
+      if (![...pedreriaAssignments.values()].some((typeIds) => typeIds.has(typeId))) {
+        selectedPedreriaIds.delete(typeId);
+        pedreriaColorSelections.delete(typeId);
+        if (activePedreriaId === typeId) activePedreriaId = [...selectedPedreriaIds].slice(-1)[0] || null;
+      }
       pedreriaStatusText = '';
     }
     else if (id === 'gem-none') {
@@ -1210,8 +1343,23 @@ document.addEventListener('click', (event) => {
       activePedreriaId = null;
       pedreriaStatusText = '';
     }
+    else if (id.startsWith('bow-pending:')) {
+      const bowId = id.slice('bow-pending:'.length);
+      selectedBowIds.delete(bowId);
+      for (const [zoneId, assignedBowId] of bowAssignments) {
+        if (assignedBowId === bowId) bowAssignments.delete(zoneId);
+      }
+      if (activeBowId === bowId) activeBowId = [...selectedBowIds].slice(-1)[0] || null;
+      bowStatusText = '';
+    }
     else if (id.startsWith('bow:')) {
-      bowAssignments.delete(id.slice('bow:'.length));
+      const zoneId = id.slice('bow:'.length);
+      const bowId = bowAssignments.get(zoneId);
+      bowAssignments.delete(zoneId);
+      if (bowId && ![...bowAssignments.values()].includes(bowId)) {
+        selectedBowIds.delete(bowId);
+        if (activeBowId === bowId) activeBowId = [...selectedBowIds].slice(-1)[0] || null;
+      }
       bowStatusText = '';
     }
     else if (id === 'bow-none') {
@@ -1219,11 +1367,27 @@ document.addEventListener('click', (event) => {
       activeBowId = null;
       bowStatusText = '';
     }
+    else if (id.startsWith('detail-pending:')) {
+      const typeId = id.slice('detail-pending:'.length);
+      selectedComplementIds.delete(typeId);
+      for (const [zoneId, assignedTypes] of complementAssignments) {
+        assignedTypes.delete(typeId);
+        if (!assignedTypes.size) complementAssignments.delete(zoneId);
+      }
+      complementColorSelections.delete(typeId);
+      if (activeComplementId === typeId) activeComplementId = [...selectedComplementIds].slice(-1)[0] || null;
+      complementsStatusText = '';
+    }
     else if (id.startsWith('detail:')) {
       const [, zoneId, typeId] = id.split(':');
       const assignedTypes = complementAssignments.get(zoneId);
       assignedTypes?.delete(typeId);
       if (assignedTypes && !assignedTypes.size) complementAssignments.delete(zoneId);
+      if (![...complementAssignments.values()].some((typeIds) => typeIds.has(typeId))) {
+        selectedComplementIds.delete(typeId);
+        complementColorSelections.delete(typeId);
+        if (activeComplementId === typeId) activeComplementId = [...selectedComplementIds].slice(-1)[0] || null;
+      }
       complementsStatusText = '';
     }
     else if (id === 'detail-none') {
