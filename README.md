@@ -10,7 +10,7 @@ El catálogo permite preparar cotizaciones sin cuentas ni inicio de sesión. Al 
 
 ## Publicación en GitHub Pages
 
-El sitio se sirve como archivos estáticos desde `https://afrogochincha-hub.github.io/acareia-princess/`. El flujo `.github/workflows/deploy.yml` publica automáticamente los cambios que se suban a `main`.
+El sitio se sirve como archivos estáticos desde `https://inversionesflores07.github.io/acareia-princess/`. El flujo `.github/workflows/deploy.yml` publica automáticamente los cambios que se suban a `main`.
 
 El catálogo abre `cotizar.html`; al preparar el mensaje, genera una boleta en `cotizacion.html` y crea un enlace único con los datos incluidos en el fragmento (`#q=...`). El fragmento lo procesa el navegador y no se envía en la solicitud HTTP. Cualquier persona que reciba ese enlace podrá ver los datos y artículos de la cotización, así que compártelo únicamente con quien corresponda.
 
