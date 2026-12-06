@@ -364,7 +364,10 @@ function renderLaces() {
 
 function updateLaceInterface() {
   document.querySelectorAll('[data-lace-type]').forEach((button) => {
-    const selected = button.dataset.laceType === activeLaceId;
+    const laceId = button.dataset.laceType;
+    const isActive = laceId === activeLaceId;
+    const isAssigned = [...laceAssignments.values()].includes(laceId);
+    const selected = isActive || isAssigned;
     button.classList.toggle('is-added', selected);
     button.closest('.lace-card').classList.toggle('is-selected', selected);
     button.setAttribute('aria-pressed', String(selected));
@@ -425,7 +428,10 @@ function getPedreriaColorSpriteStyle(typeId, colorId) {
 
 function updatePedreriaInterface() {
   document.querySelectorAll('[data-pedreria-type]').forEach((button) => {
-    const selected = button.dataset.pedreriaType === activePedreriaId;
+    const typeId = button.dataset.pedreriaType;
+    const isActive = typeId === activePedreriaId;
+    const isAssigned = [...pedreriaAssignments.values()].some((typeIds) => typeIds.has(typeId));
+    const selected = isActive || isAssigned;
     button.classList.toggle('is-added', selected);
     button.closest('.pedreria-card').classList.toggle('is-selected', selected);
     button.setAttribute('aria-pressed', String(selected));
@@ -517,7 +523,10 @@ function renderBows() {
 
 function updateBowsInterface() {
   document.querySelectorAll('[data-bow-type]').forEach((button) => {
-    const selected = button.dataset.bowType === activeBowId;
+    const bowId = button.dataset.bowType;
+    const isActive = bowId === activeBowId;
+    const isAssigned = [...bowAssignments.values()].includes(bowId);
+    const selected = isActive || isAssigned;
     button.classList.toggle('is-added', selected);
     button.closest('.bow-card').classList.toggle('is-selected', selected);
     button.setAttribute('aria-pressed', String(selected));
@@ -595,7 +604,10 @@ function getColorSpriteStyle(colors, columnCount, rowCount, colorId) {
 
 function updateComplementsInterface() {
   document.querySelectorAll('[data-complement-type]').forEach((button) => {
-    const selected = button.dataset.complementType === activeComplementId;
+    const typeId = button.dataset.complementType;
+    const isActive = typeId === activeComplementId;
+    const isAssigned = [...complementAssignments.values()].some((typeIds) => typeIds.has(typeId));
+    const selected = isActive || isAssigned;
     button.classList.toggle('is-added', selected);
     button.closest('.complement-card').classList.toggle('is-selected', selected);
     button.setAttribute('aria-pressed', String(selected));
@@ -972,8 +984,8 @@ document.addEventListener('click', (event) => {
       }
     } else {
       noLaceSelected = false;
-      activeLaceId = activeLaceId === laceId ? null : laceId;
-      laceStatusText = activeLaceId ? 'Ahora elige una o varias zonas disponibles.' : '';
+      activeLaceId = laceId;
+      laceStatusText = 'Elige una o varias zonas. Puedes elegir otros encajes en zonas distintas; cada zona admite uno.';
     }
     updateLaceInterface();
     updateSelection();
@@ -1029,8 +1041,8 @@ document.addEventListener('click', (event) => {
       }
     } else {
       noPedreriaSelected = false;
-      activePedreriaId = activePedreriaId === typeId ? null : typeId;
-      pedreriaStatusText = activePedreriaId ? 'Ahora elige una o varias zonas.' : '';
+      activePedreriaId = typeId;
+      pedreriaStatusText = 'Elige una o varias zonas. Puedes combinar distintos tipos de pedreria en cada una.';
     }
     updatePedreriaInterface();
     updateSelection();
@@ -1079,8 +1091,8 @@ document.addEventListener('click', (event) => {
       }
     } else {
       noBowSelected = false;
-      activeBowId = activeBowId === bowId ? null : bowId;
-      bowStatusText = activeBowId ? 'Ahora elige una o varias zonas disponibles.' : '';
+      activeBowId = bowId;
+      bowStatusText = 'Elige una o varias zonas. Puedes seleccionar otros estilos de mono en distintas partes.';
     }
     updateBowsInterface();
     updateSelection();
@@ -1125,8 +1137,8 @@ document.addEventListener('click', (event) => {
       }
     } else {
       noComplementsSelected = false;
-      activeComplementId = activeComplementId === typeId ? null : typeId;
-      complementsStatusText = activeComplementId ? 'Ahora elige una o varias zonas.' : '';
+      activeComplementId = typeId;
+      complementsStatusText = 'Elige una o varias zonas. Puedes combinar varios complementos en cada parte.';
     }
     updateComplementsInterface();
     updateSelection();
