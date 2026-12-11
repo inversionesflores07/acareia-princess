@@ -227,11 +227,7 @@ const bowTypes = [
   { id: 'alaia', name: 'Moño Alaia', description: 'Lazo rosa con aplicaciones de encaje floral', photo: 'assets/materials/bow-alaia.jpg' },
   { id: 'daylin', name: 'Moño Daylin', description: 'Lazo rosa de satén con caída larga', photo: 'assets/materials/bow-daylin.jpg' },
   { id: 'corbata', name: 'Moño Corbata', description: 'Moño rosa de satén con forma de corbata', photo: 'assets/materials/bow-corbata.jpg' },
-  { id: 'saten', name: 'Moño de satén', description: 'Acabado liso', photo: 'assets/materials/bow-satin.jpg' },
-  { id: 'organza', name: 'Moño de organza', description: 'Acabado vaporoso', photo: 'assets/materials/bow-organza.jpg' },
-  { id: 'encaje', name: 'Moño con encaje', description: 'Decoración delicada', photo: 'assets/materials/bow-lace.jpg' },
   { id: 'grande', name: 'Moño grande', description: 'Detalle protagonista', photo: 'assets/materials/bow-large.png' },
-  { id: 'pequeno', name: 'Moño pequeño', description: 'Detalle discreto', photo: 'assets/materials/bow-small-detail.png' },
   { id: 'sin-mono', name: 'Sin moño', description: 'Sin moño', photo: null }
 ];
 
@@ -261,7 +257,7 @@ const complementZones = [
 const productSkuBases = {
   fabric: { tul: 'AP-T01', organza: 'AP-T02', saten: 'AP-T03', tafetan: 'AP-T04', gasa: 'AP-T05', raso: 'AP-T06', mikado: 'AP-T07', forro: 'AP-T08' },
   pedreria: { 'perlas-maquina': 'AP-P01', 'perlas-tamanos': 'AP-P02', 'cristales-base-dorada': 'AP-P03', 'cristales-base-plateada': 'AP-P04', 'cristales-rectangulares': 'AP-P05', 'cristales-ovalados': 'AP-P06', mostacillas: 'AP-P07', lentejuelas: 'AP-P08', canutillos: 'AP-P09', fantasia: 'AP-P10' },
-  bow: { saten: 'AP-A01', organza: 'AP-A02', encaje: 'AP-A03', grande: 'AP-A04', pequeno: 'AP-A05' },
+  bow: { grande: 'AP-A04' },
   complement: { flores: 'AP-A06', mariposas: 'AP-A07', 'botones-decorativos': 'AP-A08', bordados: 'AP-A09', cintas: 'AP-A10' },
   lace: { floral: 'AP-E01', guipure: 'AP-E02', chantilly: 'AP-E03', bordado: 'AP-E04', lentejuelas: 'AP-E05', rinon: 'AP-E06' }
 };
