@@ -37,3 +37,5 @@ Las fotos estÃ¡n guardadas localmente en esta carpeta para que la pÃ¡gina no
 | `detail-embroidery.jpg` | [Unsplash â€” bordado sobre textil](https://unsplash.com/photos/embroidery-near-textile-fL5xqqoUVF0) |
 | `detail-ribbon.jpg` | [eBay â€” cinta de encaje](https://www.ebay.com/itm/114677481290) |
 
+| `lace-rinon-cover.jpg` | Imagen generada y optimizada a partir de las referencias enviadas; variante Verde oliva para la tarjeta principal. |
+| `lace-rinon-color-sheet.jpg` | Lámina generada y optimizada con nueve colores de encaje riñón, a partir de las referencias enviadas. |

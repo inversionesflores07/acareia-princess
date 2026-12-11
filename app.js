@@ -151,10 +151,11 @@ const sequinColors = [
 ];
 
 const laceTypes = [
-  { id: 'floral', name: 'Encaje floral', description: 'Flores delicadas', photo: 'assets/materials/lace-floral.jpg' },
-  { id: 'guipure', name: 'Encaje guipur', description: 'Diseño con relieve', photo: 'assets/materials/lace-guipure.jpg' },
-  { id: 'chantilly', name: 'Encaje chantilly', description: 'Encaje fino y ligero', photo: 'assets/materials/lace-chantilly.jpg' },
-  { id: 'bordado', name: 'Encaje bordado', description: 'Bordado sobre tul', photo: 'assets/materials/lace-embroidery.jpg' },
+  { id: 'floral', name: 'Encaje floral', description: 'Flores delicadas', photo: 'assets/materials/lace-floral-custom.jpg' },
+  { id: 'rinon', name: 'Encaje riñón', description: 'Motivos florales bordados en relieve', photo: 'assets/materials/lace-rinon-cover.jpg' },
+  { id: 'guipure', name: 'Encaje guipur', description: 'Diseño con relieve', photo: 'assets/materials/lace-guipure-custom.jpg' },
+  { id: 'chantilly', name: 'Encaje chantilly', description: 'Encaje fino y ligero', photo: 'assets/materials/lace-chantilly-custom.jpg' },
+  { id: 'bordado', name: 'Encaje bordado', description: 'Bordado sobre tul', photo: 'assets/materials/lace-embroidery-custom.jpg' },
   { id: 'lentejuelas', name: 'Encaje con lentejuelas', description: 'Encaje con brillo', photo: 'assets/materials/lace-sequins.jpg' },
   { id: 'sin-encaje', name: 'Sin encaje', description: 'Sin aplicaciones de encaje', photo: null }
 ];
@@ -167,6 +168,26 @@ const laceZones = [
   { id: 'falda', name: 'Falda' },
   { id: 'espalda', name: 'Espalda' }
 ];
+
+const laceColorPalettes = {
+  floral: fabricColors,
+  rinon: [
+    { id: 'malva', name: 'Malva', hex: '#b784a7' },
+    { id: 'rosa-nube', name: 'Rosa nube', hex: '#e9c5cc' },
+    { id: 'rosa-nude', name: 'Rosa nude', hex: '#e8c8b7' },
+    { id: 'palo-rosa', name: 'Palo rosa', hex: '#c7838f' },
+    { id: 'celeste', name: 'Celeste', hex: '#a7cce8' },
+    { id: 'lavanda', name: 'Lavanda', hex: '#b9a5d5' },
+    { id: 'rosa-bebe', name: 'Rosa bebé', hex: '#e9b5c4' },
+    { id: 'dorado', name: 'Dorado', hex: '#c9a33b' },
+    { id: 'rosado', name: 'Rosado', hex: '#d98b9b' }
+  ]
+};
+
+const laceColorSprites = {
+  floral: { photo: 'assets/materials/lace-floral-color-sheet.jpg', columns: 3, rows: 3 },
+  rinon: { photo: 'assets/materials/lace-rinon-color-sheet.jpg', columns: 3, rows: 3 }
+};
 
 const pedreriaTypes = [
   { id: 'perlas-maquina', name: 'Perlas para máquina aplicadora', description: 'Perlas con remache para aplicación a máquina', photo: 'assets/materials/pedreria-reference-sheet.jpg', spriteX: '-16.667%', spriteY: '-25%', category: 'Perlas blancas' },
@@ -203,6 +224,9 @@ const pedreriaColorLayouts = {
 };
 
 const bowTypes = [
+  { id: 'alaia', name: 'Moño Alaia', description: 'Lazo rosa con aplicaciones de encaje floral', photo: 'assets/materials/bow-alaia.jpg' },
+  { id: 'daylin', name: 'Moño Daylin', description: 'Lazo rosa de satén con caída larga', photo: 'assets/materials/bow-daylin.jpg' },
+  { id: 'corbata', name: 'Moño Corbata', description: 'Moño rosa de satén con forma de corbata', photo: 'assets/materials/bow-corbata.jpg' },
   { id: 'saten', name: 'Moño de satén', description: 'Acabado liso', photo: 'assets/materials/bow-satin.jpg' },
   { id: 'organza', name: 'Moño de organza', description: 'Acabado vaporoso', photo: 'assets/materials/bow-organza.jpg' },
   { id: 'encaje', name: 'Moño con encaje', description: 'Decoración delicada', photo: 'assets/materials/bow-lace.jpg' },
@@ -239,13 +263,13 @@ const productSkuBases = {
   pedreria: { 'perlas-maquina': 'AP-P01', 'perlas-tamanos': 'AP-P02', 'cristales-base-dorada': 'AP-P03', 'cristales-base-plateada': 'AP-P04', 'cristales-rectangulares': 'AP-P05', 'cristales-ovalados': 'AP-P06', mostacillas: 'AP-P07', lentejuelas: 'AP-P08', canutillos: 'AP-P09', fantasia: 'AP-P10' },
   bow: { saten: 'AP-A01', organza: 'AP-A02', encaje: 'AP-A03', grande: 'AP-A04', pequeno: 'AP-A05' },
   complement: { flores: 'AP-A06', mariposas: 'AP-A07', 'botones-decorativos': 'AP-A08', bordados: 'AP-A09', cintas: 'AP-A10' },
-  lace: { floral: 'AP-E01', guipure: 'AP-E02', chantilly: 'AP-E03', bordado: 'AP-E04', lentejuelas: 'AP-E05' }
+  lace: { floral: 'AP-E01', guipure: 'AP-E02', chantilly: 'AP-E03', bordado: 'AP-E04', lentejuelas: 'AP-E05', rinon: 'AP-E06' }
 };
 
 const skuColorCodes = {
-  'verde-oliva': 'VO', malva: 'MA', 'rosa-nude': 'RN', nude: 'NU', 'palo-rosa': 'PR',
+  'verde-oliva': 'VO', malva: 'MA', 'rosa-nube': 'RNU', 'rosa-nude': 'RN', nude: 'NU', 'palo-rosa': 'PR',
   celeste: 'CE', lavanda: 'LA', 'rosa-bebe': 'RB', champan: 'CH',
-  'palo-rosa-claro': 'PC', blanco: 'BL', plateado: 'PL', dorado: 'DO'
+  'palo-rosa-claro': 'PC', blanco: 'BL', plateado: 'PL', dorado: 'DO', rosado: 'RO'
 };
 
 const skuDefaultColors = {
@@ -272,6 +296,7 @@ const selection = new Set();
 const fabricSelections = new Map();
 const laceAssignments = new Map();
 const selectedLaceIds = new Set();
+const laceColorSelections = new Map();
 const pedreriaAssignments = new Map();
 const selectedPedreriaIds = new Set();
 const bowAssignments = new Map();
@@ -300,6 +325,7 @@ const fabricColorPanels = document.querySelector('#fabric-color-panels');
 const laceGrid = document.querySelector('#lace-grid');
 const laceAssignment = document.querySelector('#lace-assignment');
 const laceZoneGrid = document.querySelector('#lace-zone-grid');
+const laceColorPanels = document.querySelector('#lace-color-panels');
 const pedreriaGrid = document.querySelector('#pedreria-grid');
 const pedreriaColorPanels = document.querySelector('#pedreria-color-panels');
 const pedreriaAssignment = document.querySelector('#pedreria-assignment');
@@ -366,6 +392,21 @@ function renderLaces() {
     </article>`).join('');
 }
 
+function getLaceColors(laceId) {
+  return laceColorPalettes[laceId] || null;
+}
+
+function getLaceColor(laceId) {
+  const colors = getLaceColors(laceId);
+  return colors?.find((color) => color.id === laceColorSelections.get(laceId)) || null;
+}
+
+function getLaceColorSpriteStyle(laceId, colorId) {
+  const colors = getLaceColors(laceId);
+  const sprite = laceColorSprites[laceId];
+  return getColorSpriteStyle(colors, sprite.columns, sprite.rows, colorId);
+}
+
 function updateLaceInterface() {
   document.querySelectorAll('[data-lace-type]').forEach((button) => {
     const laceId = button.dataset.laceType;
@@ -379,6 +420,37 @@ function updateLaceInterface() {
     button.querySelector('.lace-card__choice').textContent = selected ? 'Encaje elegido' : 'Elegir encaje';
   });
 
+  const activeLace = laceTypes.find((lace) => lace.id === activeLaceId);
+  const activePalette = getLaceColors(activeLaceId);
+  const activeColor = getLaceColor(activeLaceId);
+  const showColorPicker = Boolean(activePalette) && !noLaceSelected;
+  laceColorPanels.hidden = !showColorPicker;
+  laceColorPanels.innerHTML = showColorPicker ? `
+    <section class="fabric-color-panel detail-color-panel" aria-labelledby="lace-color-title">
+      <h3 id="lace-color-title">Color para ${activeLace.name.toLowerCase()}</h3>
+      <div class="fabric-color-grid">
+        ${activePalette.map((color) => {
+          const values = getColorValues(color.hex);
+          const selected = laceColorSelections.get(activeLaceId) === color.id;
+          return `
+            <button class="fabric-color detail-color-button${selected ? ' is-active' : ''}" type="button" data-lace-color="${activeLaceId}" data-color-id="${color.id}" aria-pressed="${selected}" aria-label="${activeLace.name} en ${color.name}, ${color.hex}">
+              <span class="fabric-color__cloth detail-color__cloth" aria-hidden="true">
+                <span class="detail-color__preview"><img class="detail-color__image" src="${laceColorSprites[activeLaceId].photo}" alt="" style="${getLaceColorSpriteStyle(activeLaceId, color.id)}" loading="lazy" /></span>
+              </span>
+              <span class="fabric-color__body">
+                <span class="fabric-color__heading"><span class="fabric-color__name">${color.name}</span>${selected ? '<span class="fabric-color__check" aria-hidden="true">✓</span>' : ''}</span>
+                <span class="fabric-color__sku">SKU ${getProductSku('lace', activeLaceId, color.id)}</span>
+                <span class="fabric-color__meta">
+                  <span class="fabric-color__datum"><span class="fabric-color__label">HEX</span><span class="fabric-color__value">${color.hex.toUpperCase()}</span></span>
+                  <span class="fabric-color__datum"><span class="fabric-color__label">RGB</span><span class="fabric-color__value">${values.rgb}</span></span>
+                  <span class="fabric-color__datum fabric-color__datum--cmyk"><span class="fabric-color__label">CMYK</span><span class="fabric-color__value">${values.cmyk}</span></span>
+                </span>
+              </span>
+            </button>`;
+        }).join('')}
+      </div>
+    </section>` : '';
+
   const showZones = !noLaceSelected && (activeLaceId !== null || laceAssignments.size > 0);
   laceAssignment.hidden = !showZones;
   if (!showZones) {
@@ -387,17 +459,21 @@ function updateLaceInterface() {
     return;
   }
 
-  const activeLace = laceTypes.find((lace) => lace.id === activeLaceId);
-  document.querySelector('#lace-guidance').textContent = activeLace
-    ? `${activeLace.name}: elige una o varias zonas. Puedes repetir este encaje en zonas distintas.`
+  document.querySelector('#lace-guidance').textContent = activePalette
+    ? (activeColor
+      ? `${activeLace.name} en ${activeColor.name}: elige una o varias zonas.`
+      : `${activeLace.name}: elige uno de los ${activePalette.length} colores antes de marcar las zonas.`)
+    : activeLace
+      ? `${activeLace.name}: elige una o varias zonas. Puedes repetir este encaje en zonas distintas.`
     : 'Tus ubicaciones están guardadas. Elige otro encaje para asignarlo a más partes.';
   laceZoneGrid.innerHTML = laceZones.map((zone) => {
     const assignedLaceId = laceAssignments.get(zone.id);
     const assignedLace = laceTypes.find((lace) => lace.id === assignedLaceId);
+    const assignedColor = getLaceColor(assignedLaceId);
     return `
       <button class="lace-zone${assignedLace ? ' is-assigned' : ''}${assignedLaceId === activeLaceId ? ' is-current' : ''}" type="button" data-lace-zone="${zone.id}" aria-pressed="${Boolean(assignedLace)}">
         <span class="lace-zone__name">${zone.name}</span>
-        <span class="lace-zone__assignment">${assignedLace ? assignedLace.name : 'Disponible'}</span>
+        <span class="lace-zone__assignment">${assignedLace ? `${assignedLace.name}${assignedColor ? ` · ${assignedColor.name}` : ''}` : 'Disponible'}</span>
       </button>`;
   }).join('');
   document.querySelector('#lace-status').textContent = laceStatusText;
@@ -772,24 +848,28 @@ function getSelectedItems() {
     laceAssignments.forEach((laceId, zoneId) => {
       const lace = laceTypes.find((item) => item.id === laceId);
       const zone = laceZones.find((item) => item.id === zoneId);
+      const laceColor = getLaceColor(laceId);
       items.push({
         id: `lace-${zoneId}`,
-        name: `${lace.name} · ${zone.name}`,
+        name: `${lace.name}${laceColor ? ` · ${laceColor.name}` : ''} · ${zone.name}`,
         kind: 'Encaje',
         photo: lace.photo,
-        sku: getProductSku('lace', lace.id),
+        color: laceColor?.hex,
+        sku: getProductSku('lace', lace.id, laceColor?.id),
         zone: zone.name
       });
     });
     selectedLaceIds.forEach((laceId) => {
       if ([...laceAssignments.values()].includes(laceId)) return;
       const lace = laceTypes.find((item) => item.id === laceId);
+      const laceColor = getLaceColor(laceId);
       items.push({
         id: `lace-pending:${laceId}`,
-        name: `${lace.name} · Zona por asignar`,
+        name: `${lace.name}${laceColor ? ` · ${laceColor.name}` : ''} · Zona por asignar`,
         kind: 'Encaje',
         photo: lace.photo,
-        sku: getProductSku('lace', lace.id),
+        color: laceColor?.hex,
+        sku: getProductSku('lace', lace.id, laceColor?.id),
         zone: 'Por asignar'
       });
     });
@@ -1026,6 +1106,18 @@ document.addEventListener('click', (event) => {
     updateSelection();
     return;
   }
+  const laceColorButton = event.target.closest('[data-lace-color]');
+  if (laceColorButton) {
+    const laceId = laceColorButton.dataset.laceColor;
+    const color = getLaceColors(laceId)?.find((item) => item.id === laceColorButton.dataset.colorId);
+    if (!color) return;
+    laceColorSelections.set(laceId, color.id);
+    const lace = laceTypes.find((item) => item.id === laceId);
+    laceStatusText = `${color.name} seleccionado para ${lace.name.toLowerCase()}. Ahora elige las zonas.`;
+    updateLaceInterface();
+    updateSelection();
+    return;
+  }
   const laceButton = event.target.closest('[data-lace-type]');
   if (laceButton) {
     const laceId = laceButton.dataset.laceType;
@@ -1039,6 +1131,7 @@ document.addEventListener('click', (event) => {
         activeLaceId = 'sin-encaje';
         selectedLaceIds.clear();
         laceAssignments.clear();
+        laceColorSelections.clear();
         laceStatusText = 'Elegiste no añadir encaje al vestido.';
       }
     } else {
@@ -1066,6 +1159,9 @@ document.addEventListener('click', (event) => {
     const assignedLaceId = laceAssignments.get(zoneId);
     if (!activeLaceId || activeLaceId === 'sin-encaje') {
       laceStatusText = 'Selecciona primero un tipo de encaje.';
+    } else if (getLaceColors(activeLaceId) && !getLaceColor(activeLaceId)) {
+      const lace = laceTypes.find((item) => item.id === activeLaceId);
+      laceStatusText = `Elige uno de los ${getLaceColors(activeLaceId).length} colores de ${lace.name.toLowerCase()} antes de marcar las zonas.`;
     } else if (assignedLaceId && assignedLaceId !== activeLaceId) {
       const assignedLace = laceTypes.find((item) => item.id === assignedLaceId);
       laceStatusText = `${zone.name} ya tiene ${assignedLace.name}. Quita ese encaje antes de elegir otro para esta zona.`;
@@ -1075,7 +1171,8 @@ document.addEventListener('click', (event) => {
     } else {
       const lace = laceTypes.find((item) => item.id === activeLaceId);
       laceAssignments.set(zoneId, activeLaceId);
-      laceStatusText = `${lace.name} irá en ${zone.name}. Puedes asignarlo también a otras zonas.`;
+      const laceColor = getLaceColor(activeLaceId);
+      laceStatusText = `${lace.name}${laceColor ? ` en ${laceColor.name}` : ''} irá en ${zone.name}. Puedes asignarlo también a otras zonas.`;
     }
     updateLaceInterface();
     updateSelection();
